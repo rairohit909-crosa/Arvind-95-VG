@@ -1,0 +1,20 @@
+name: Unpack site
+on:
+  push:
+    paths: [".github/workflows/unpack.yml"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q Arvind-95-VG.zip -d /tmp/site
+          cp -r /tmp/site/Arvind-95-VG/. .
+          git rm -q --cached Arvind-95-VG.zip && rm Arvind-95-VG.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack Arvind 95 website files"
+          git push
